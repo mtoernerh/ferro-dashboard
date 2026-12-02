@@ -1,6 +1,9 @@
 import dash_leaflet as dl
 from dash import html
 from dash_extensions.javascript import Namespace
+import os
+
+CARTO_API_KEY = os.environ.get("CARTO_API_KEY", "")
 
 ns = Namespace("dashExtensions", "my_namespace")
 style_handle = ns("lake_style")
@@ -29,7 +32,7 @@ def create_map():
         zoom=6,
         children=[
             dl.TileLayer(
-                url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
+                url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"+f"?key={CARTO_API_KEY}",
                 subdomains=["a", "b", "c", "d"],
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
                             'contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
