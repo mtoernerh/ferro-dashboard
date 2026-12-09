@@ -5,6 +5,9 @@ import os
 
 CARTO_API_KEY = os.environ.get("CARTO_API_KEY", "")
 
+if not CARTO_API_KEY:
+    raise RuntimeError("CARTO_API_KEY is not set")
+    
 ns = Namespace("dashExtensions", "my_namespace")
 style_handle = ns("lake_style")
 
